@@ -11,6 +11,11 @@ struct BuoyReading {
     double water_temp_f;
 };
 
+bool compare_wave_height(const BuoyReading& a, const BuoyReading& b)
+{
+    return a.wave_height_ft > b.wave_height_ft;
+}
+
 int main() {
     std::ifstream file("muskegon_buoy_summer_2026.csv");
     if (!file.is_open()) {
@@ -37,9 +42,10 @@ int main() {
     // 'file' automatically closes here via RAII!
 
     // Type-safe sort from highest wave to lowest (replaces qsort + void*)
-    std::sort(records.begin(), records.end(), [](const BuoyReading& a, const BuoyReading& b) {
-        return a.wave_height_ft > b.wave_height_ft;
-    });
+    std::sort(records.begin(), records.end(), compare_wave_height); //Alternate Implementation
+    //std::sort(records.begin(), records.end(), [](const BuoyReading& a, const BuoyReading& b) {
+    //    return a.wave_height_ft > b.wave_height_ft;
+    //});
 
     std::cout << "Loaded " << records.size() << " records.\n";
     if (!records.empty()) {
